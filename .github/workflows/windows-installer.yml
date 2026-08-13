@@ -26,6 +26,7 @@ jobs:
       - name: Build one-file executable
         shell: pwsh
         run: |
+          $repoRoot = (Resolve-Path ".").Path
           python -m PyInstaller `
             --noconfirm `
             --clean `
@@ -36,11 +37,11 @@ jobs:
             --workpath installer/windows/build `
             --specpath installer/windows/build `
             --paths installer/windows `
-            --add-data "SKILL.md;payload/campus-apply" `
-            --add-data "SOP.md;payload/campus-apply" `
-            --add-data "agents;payload/campus-apply/agents" `
-            --add-data "data/resume.example.yaml;payload/campus-apply/data" `
-            --add-data "rules;payload/campus-apply/rules" `
+            --add-data "$repoRoot\SKILL.md;payload/campus-apply" `
+            --add-data "$repoRoot\SOP.md;payload/campus-apply" `
+            --add-data "$repoRoot\agents;payload/campus-apply/agents" `
+            --add-data "$repoRoot\data\resume.example.yaml;payload/campus-apply/data" `
+            --add-data "$repoRoot\rules;payload/campus-apply/rules" `
             installer/windows/app.py
       - name: Write checksum
         shell: pwsh
