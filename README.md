@@ -1,28 +1,69 @@
 # Campus Apply
 
-校招网申辅助 Skill，普通用户不需要安装 Python、Git、Playwright 或任何依赖。
+从一份本地简历开始，帮助你把校招网申填写到最终提交之前。
 
-## 使用方法
+[下载最新版 CampusApply.exe](https://github.com/zydwz2001/campus-apply-skill/releases/latest/download/CampusApply.exe)
 
-1. 下载 [CampusApply.exe](https://github.com/zydwz2001/campus-apply-skill/releases/latest/download/CampusApply.exe)。
-2. 把你的简历文件拖到 `CampusApply.exe` 上。
-3. 看到“安装完成”后，重启 Agent 软件。
-4. 直接说：`投递这个岗位：<岗位链接>`。
+## 安装与使用
 
-也可以双击 `CampusApply.exe` 后选择简历。支持文本型 PDF、DOCX、Markdown、TXT、YAML 和 JSON。
+1. 从上面的 GitHub Release 链接下载 `CampusApply.exe`。
+2. 双击打开安装器。
+3. Windows 首次运行可能显示“未知发布者”。确认下载地址属于本仓库后，点击“更多信息”，再点击“仍要运行”。
+4. 在打开的文件窗口中选择自己的简历。支持文本型 PDF、DOCX、Markdown、TXT、YAML 和 JSON。
+5. 等待“安装完成”窗口。窗口会列出实际安装到的 Agent；如果已有旧简历，也会提示已在本机备份。
+6. 完全退出并重新打开 Codex、Claude Code 或 WorkBuddy，然后新建一个对话。
+7. 直接说：
 
-## 它会自动完成什么
+   ```text
+   投递这个岗位：https://招聘网站的岗位链接
+   ```
 
-- 在本机解析简历并生成私有 `resume.yaml`。
-- 安装到 Agent 的用户级 Skill 目录。
-- 用户首次说“投递”时，Agent 会自动复核难以确定的简历字段，不需要用户编辑 YAML。
-- 使用 Agent 自带的浏览器/电脑操作能力填写网申。
-- 登录、验证码、隐私授权和最终提交仍由用户确认。
+安装器会识别本机已有的 Agent，只写入对应的用户级 Skill 目录；如果没有识别到现有目录，则使用 Codex 的标准用户目录。若当前 Agent 没有可用的浏览器或电脑操作能力，Skill 会说明能力限制，不会要求你在网申过程中临时安装依赖。
 
-## 隐私
+## 它会做什么
 
-简历仅写入本机的 `%USERPROFILE%\.agents\skills\campus-apply\data\resume.yaml`，不会上传到本仓库。安装器不会上传附件，Skill 不会点击最终提交。
+- 在本机读取简历，生成 Agent 可使用的私有 `resume.yaml`。
+- 首次投递前，根据保留的简历原文复核机械解析不确定的字段；不要求用户编辑 YAML。
+- 读取当前岗位实际需要的字段，填写姓名、教育、经历、项目等稳定事实。
+- 将登录、验证码、扫码、隐私授权和主观选择留给用户处理。
+- 保留页面上的最终提交按钮，绝不代替用户完成不可撤销的提交。
+
+## 隐私设计
+
+Campus Apply 采用本地优先、最小读取和可撤销的处理方式：
+
+- **本地导入**：安装器本身不发起网络请求。PDF 或 DOCX 的文字提取和 YAML 生成都在当前电脑完成。
+- **不进入仓库**：你的简历、生成的 YAML 和本地备份不会上传到 GitHub，也不包含在公开源码或 Release 中。
+- **按 Agent 隔离**：只向检测到的 Agent 用户目录写入 Skill；没有检测结果时仅使用 Codex 标准目录。不同 Agent 的数据副本彼此独立。
+- **最小化读取**：Skill 只读取当前表单所需的简历字段，不搜索电脑上的其他简历或个人文件。
+- **关键操作留给用户**：登录、验证码、隐私协议、附件和最终提交均不自动处理。
+- **可追溯与可恢复**：机械解析不确定时会保留提取出的原文供首次复核；再次导入简历前会在本机备份旧 YAML。
+- **可彻底移除**：删除对应的 `campus-apply` Skill 文件夹即可同时移除 Skill、私有 YAML 和它的本地备份。
+
+不同 Agent 的模型服务和招聘网站仍可能在实际使用时处理你主动填写或允许读取的内容；请同时遵循所用 Agent 与目标招聘网站的隐私政策。
+
+### 本地存储位置
+
+| Agent | 用户级目录 |
+| --- | --- |
+| Codex | `%USERPROFILE%\.agents\skills\campus-apply` |
+| Claude Code | `%USERPROFILE%\.claude\skills\campus-apply` |
+| WorkBuddy | `%USERPROFILE%\.workbuddy\skills\campus-apply` |
+
+WorkBuddy 需要使用支持 `SKILL.md`/Agent Skills 的版本；安装完成窗口显示的 Agent 列表是本次实际写入结果。
+
+## 更新简历
+
+重新双击 `CampusApply.exe` 并选择新简历即可。安装器会先把现有 `resume.yaml` 复制到各 Agent 目录下的 `data/backups/`，再写入新版本。
+
+## 校验下载文件
+
+每个 Release 同时提供 `CampusApply.exe.sha256`。可用下面的命令核对下载文件是否完整：
+
+```powershell
+Get-FileHash .\CampusApply.exe -Algorithm SHA256
+```
 
 ## 开发者
 
-仓库保留了浏览器适配器、测试和单文件安装器源码。普通用户只需使用 Release 中的 `CampusApply.exe`。
+仓库保留 Skill、站点规则、浏览器适配器、测试与 Windows 单文件安装器源码。Release 中的 EXE 由公开 GitHub Actions 工作流构建。
