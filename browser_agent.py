@@ -230,6 +230,23 @@ def normalize(text):
     return re.sub(r"\s+", " ", str(text or "")).replace("：", "").replace(":", "").strip().lower()
 
 
+def full_date_with_first_day(value):
+    """Return YYYY-MM-DD, defaulting a missing source day to the first of the month."""
+    match = re.fullmatch(
+        r"\s*(\d{4})\s*(?:年|[-./])\s*(\d{1,2})(?:\s*月)?"
+        r"(?:\s*(?:[-./]\s*)?(\d{1,2})\s*日?)?\s*",
+        str(value or ""),
+    )
+    if not match:
+        return ""
+    year = int(match.group(1))
+    month = int(match.group(2))
+    day = int(match.group(3)) if match.group(3) else 1
+    if not 1 <= month <= 12 or not 1 <= day <= calendar.monthrange(year, month)[1]:
+        return ""
+    return f"{year:04d}-{month:02d}-{day:02d}"
+
+
 def get_path(data, path):
     current = data
     for part in path.split("."):
@@ -2340,16 +2357,7 @@ class BrowserAgent:
             return False
 
     def _hotjob_date_text(self, item, value):
-        match = re.search(r"(\d{4})\D+(\d{1,2})(?:\D+(\d{1,2}))?", value)
-        if not match:
-            return ""
-        year = int(match.group(1))
-        month = int(match.group(2))
-        day = int(match.group(3)) if match.group(3) else None
-        if day is None:
-            is_end = (item.get("path") or "").endswith(".end_date")
-            day = calendar.monthrange(year, month)[1] if is_end else 1
-        return f"{year:04d}-{month:02d}-{day:02d}"
+        return full_date_with_first_day(value)
 
     def _fill_hotjob_date(self, item, value):
         if value in {"至今", "现在"}:
@@ -2832,23 +2840,32 @@ el => {
         return False
 
     def _fill_mokahr_month_picker(self, item, value):
-        match = re.search(r"(\d{4})\D+(\d{1,2})", value)
-        if not match:
+        date_text = full_date_with_first_day(value)
+        if not date_text:
             return False
-        target_year = match.group(1)
-        target_month = str(int(match.group(2)))
+        target_year, month_text, day_text = date_text.split("-")
+        target_month = str(int(month_text))
+        target_day = str(int(day_text))
         ids = item.get("ids") or {}
         year_id = ids.get("year")
         month_id = ids.get("month")
         if not year_id or not month_id:
             return False
-        return (
+        filled = (
             self._fill_mokahr_date_part(year_id, [target_year, f"{target_year}年"], target_year)
             and self._fill_mokahr_date_part(
                 month_id,
                 [f"{target_month}月", f"{int(target_month):02d}月", target_month, f"{int(target_month):02d}"],
                 target_month,
             )
+        )
+        day_id = ids.get("day")
+        if not filled or not day_id:
+            return filled
+        return self._fill_mokahr_date_part(
+            day_id,
+            [f"{target_day}日", f"{int(target_day):02d}日", target_day, f"{int(target_day):02d}"],
+            target_day,
         )
 
     def _fill_mokahr_date_part(self, control_id, candidates, expected):
@@ -3394,11 +3411,13 @@ district => {
         return ("南开区" in text) or ("天津" in text and not district)
 
     def _fill_month_picker(self, item, value):
-        match = re.search(r"(\d{4})\D+(\d{1,2})", value)
-        if not match:
+        date_text = full_date_with_first_day(value)
+        if not date_text:
             return False
-        target_year = int(match.group(1))
-        target_month = int(match.group(2))
+        year_text, month_text, day_text = date_text.split("-")
+        target_year = int(year_text)
+        target_month = int(month_text)
+        target_day = int(day_text)
         ids = item.get("ids") or {}
         year_id = ids.get("year")
         month_id = ids.get("month")
@@ -3409,6 +3428,13 @@ district => {
                 month_id,
                 [f"{target_month}月", f"{target_month:02d}月", str(target_month), f"{target_month:02d}"],
                 expected=str(target_month),
+            ):
+                return False
+            day_id = ids.get("day")
+            if day_id and not self._fill_date_select_part(
+                day_id,
+                [f"{target_day}日", f"{target_day:02d}日", str(target_day), f"{target_day:02d}"],
+                expected=str(target_day),
             ):
                 return False
             return True

@@ -1,8 +1,23 @@
 # Campus Apply
 
+[![Latest release](https://img.shields.io/github/v/release/zydwz2001/campus-apply-skill?style=flat-square)](https://github.com/zydwz2001/campus-apply-skill/releases/latest)
+[![Windows installer](https://img.shields.io/github/actions/workflow/status/zydwz2001/campus-apply-skill/windows-installer.yml?branch=main&style=flat-square&label=Windows%20installer)](https://github.com/zydwz2001/campus-apply-skill/actions/workflows/windows-installer.yml)
+[![GitHub stars](https://img.shields.io/github/stars/zydwz2001/campus-apply-skill?style=flat-square)](https://github.com/zydwz2001/campus-apply-skill/stargazers)
+
 从一份本地简历开始，帮助你把校招网申填写到最终提交之前。
 
+Local-first Agent Skill for campus recruitment applications on Windows.
+
 [下载最新版 CampusApply.exe](https://github.com/zydwz2001/campus-apply-skill/releases/latest/download/CampusApply.exe)
+
+如果它帮你少填了一次重复网申，欢迎点右上角 **Star**，让更多同学找到它。
+
+## 为什么用它
+
+- **路径短**：下载一个 EXE，选择简历，重启 Agent 后直接发送岗位链接。
+- **本地优先**：简历解析、YAML 生成和旧版本备份均在本机完成。
+- **边界清楚**：登录、验证码、隐私授权、附件上传和最终提交始终留给用户。
+- **公开可审计**：Skill、站点规则、安装器源码和构建流程都保留在公开仓库中。
 
 ## 安装与使用
 
@@ -25,8 +40,11 @@
 - 在本机读取简历，生成 Agent 可使用的私有 `resume.yaml`。
 - 首次投递前，根据保留的简历原文复核机械解析不确定的字段；不要求用户编辑 YAML。
 - 读取当前岗位实际需要的字段，填写姓名、教育、经历、项目等稳定事实。
+- 简历只写到年月、而网站强制要求具体日期时，统一选择当月 1 日；原简历已有具体日期时保持原值。
 - 将登录、验证码、扫码、隐私授权和主观选择留给用户处理。
 - 保留页面上的最终提交按钮，绝不代替用户完成不可撤销的提交。
+
+仓库目前包含 MokaHR、Hotjob、飞书招聘、智业、大疆招聘和 ZYT 等站点的规则或适配器。招聘网站改版后可能需要继续维护，欢迎通过 [Issues](https://github.com/zydwz2001/campus-apply-skill/issues) 反馈可复现的问题。
 
 ## 隐私设计
 
@@ -67,3 +85,5 @@ Get-FileHash .\CampusApply.exe -Algorithm SHA256
 ## 开发者
 
 仓库保留 Skill、站点规则、浏览器适配器、测试与 Windows 单文件安装器源码。Release 中的 EXE 由公开 GitHub Actions 工作流构建。
+
+欢迎提交 Issue 或 Pull Request。请勿在日志、截图、测试文件或提交记录中包含真实简历、联系方式、Cookie、Token 与网申账号信息。

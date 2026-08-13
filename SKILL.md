@@ -62,6 +62,8 @@ Common paths include `basic.*`, `preferences.*`, `education.N.*`, `internships.N
 
 Keep every repeated card aligned with the same source index. Never let generic labels such as `名称`, `内容`, `描述`, `时间`, or `日期` borrow data from another section. Keep internships in an internship section when one exists; use a work-experience section only as an explicitly reported fallback.
 
+Preserve the resume's date precision. When a resume value contains a year and month but no day, and the site requires a day, use day `01` for every date including both start and end dates. For example, map `2025-06` to `2025-06-01`. Preserve an explicit source day, keep `至今/现在` semantics unchanged, and do not invent a month or day when the source contains only a year.
+
 ## Interaction Safety
 
 - Inspect a control's real type before choosing a handler.
