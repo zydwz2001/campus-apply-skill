@@ -1,0 +1,66 @@
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: installer/windows/requirements-build.txt
+      - name: Install build dependencies
+        run: python -m pip install -r installer/windows/requirements-build.txt
+      - name: Test installer
+        run: python -m unittest tests.test_resume_parser tests.test_windows_installer -v
+      - name: Build one-file executable
+        shell: pwsh
+        run: |
+          python -m PyInstaller `
+            --noconfirm `
+            --clean `
+            --onefile `
+            --windowed `
+            --name CampusApply `
+            --distpath installer/windows/dist `
+            --workpath installer/windows/build `
+            --specpath installer/windows/build `
+            --paths installer/windows `
+            --add-data "SKILL.md;payload/campus-apply" `
+            --add-data "SOP.md;payload/campus-apply" `
+            --add-data "agents;payload/campus-apply/agents" `
+            --add-data "data/resume.example.yaml;payload/campus-apply/data" `
+            --add-data "rules;payload/campus-apply/rules" `
+            installer/windows/app.py
+      - name: Write checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash -Algorithm SHA256 installer/windows/dist/CampusApply.exe).Hash.ToLower()
+          "$hash  CampusApply.exe" | Set-Content -Encoding ascii installer/windows/dist/CampusApply.exe.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CampusApply-Windows
+          path: |
+            installer/windows/dist/CampusApply.exe
+            installer/windows/dist/CampusApply.exe.sha256
+      - name: Attach to GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "${{ github.ref_name }}" 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create "${{ github.ref_name }}" --title "Campus Apply ${{ github.ref_name }}" --generate-notes
+          }
+          gh release upload "${{ github.ref_name }}" installer/windows/dist/CampusApply.exe installer/windows/dist/CampusApply.exe.sha256 --clobber
