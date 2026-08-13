@@ -1,0 +1,41 @@
+# Local Python/runtime state
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.log
+.DS_Store
+
+# Browser sessions and application reports may contain authenticated state or PII
+.chrome-profile*/
+.chrome-profiles/
+reports/
+logs/
+archive/
+
+# User-owned resume data. Keep only the public template and instructions.
+data/*
+!data/README.md
+!data/resume.example.yaml
+
+# Local secrets and attachments
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.pdf
+*.doc
+*.docx
+*.mov
+*.mp4
+credentials*.json
+secrets*.yaml
+secrets*.yml
+
+# Temporary or machine-specific files
+assets/
+demo/
+.tmp_*
+本次对话操作记录.md

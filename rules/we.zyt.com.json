@@ -1,0 +1,30 @@
+{
+  "projects|手机号码|text|0": {
+    "action": "fill",
+    "path": "basic.phone"
+  },
+  "self_description|其他意向工作地点（请选择|textarea|0": {
+    "action": "fill",
+    "path": "preferences.target_cities.0"
+  },
+  "internships|工作职责|textarea|0": {
+    "action": "fill",
+    "path": "internships.0.description"
+  },
+  "internships|工作职责|textarea|1": {
+    "action": "fill",
+    "path": "internships.1.description"
+  },
+  "internships|工作职责|textarea|2": {
+    "action": "fill",
+    "path": "internships.2.description"
+  },
+  "internships|工作职责|textarea|3": {
+    "action": "fill",
+    "path": "internships.3.description"
+  },
+  "self_description|补充说明|textarea|0": {
+    "action": "fill",
+    "path": "supplement_note"
+  }
+}

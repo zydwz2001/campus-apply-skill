@@ -1,0 +1,170 @@
+{
+  "general|推荐码|text|0": {
+    "action": "skip",
+    "path": ""
+  },
+  "general|姓名|text|0": {
+    "action": "fill",
+    "path": "basic.name"
+  },
+  "general|请输入手机号|text|0": {
+    "action": "fill",
+    "path": "basic.phone"
+  },
+  "general|邮箱|text|0": {
+    "action": "fill",
+    "path": "basic.email"
+  },
+  "general|性别|text|0": {
+    "action": "fill",
+    "path": "basic.gender"
+  },
+  "general|最高学历|text|0": {
+    "action": "fill",
+    "path": "education.0.education_level"
+  },
+  "general|出生日期|text|0": {
+    "action": "fill",
+    "path": "basic.birth_date"
+  },
+  "general|招聘信息来源|text|0": {
+    "action": "fill",
+    "path": "preferences.source"
+  },
+  "general|其他意向职位|text|0": {
+    "action": "skip",
+    "path": ""
+  },
+  "general|是否接受意向城市调剂|text|0": {
+    "action": "fill",
+    "path": "preferences.accept_city_adjustment"
+  },
+  "general|当前所在国家|text|0": {
+    "action": "fill",
+    "path": "basic.current_country"
+  },
+  "general|日期|date_group|0": {
+    "action": "fill",
+    "path": "education.0.start_date"
+  },
+  "general|日期|date_group|1": {
+    "action": "fill",
+    "path": "education.0.end_date"
+  },
+  "education|请输入就读学校|text|0": {
+    "action": "fill",
+    "path": "education.0.school"
+  },
+  "education|学历|text|0": {
+    "action": "fill",
+    "path": "education.0.degree"
+  },
+  "education|院系|text|0": {
+    "action": "fill",
+    "path": "education.0.college"
+  },
+  "education|请输入专业名称|text|0": {
+    "action": "fill",
+    "path": "education.0.major"
+  },
+  "education|成绩排名|text|0": {
+    "action": "fill",
+    "path": "education.0.rank"
+  },
+  "education|是否有实验室经历|text|0": {
+    "action": "fill",
+    "path": "education.0.lab"
+  },
+  "general|日期|date_group|2": {
+    "action": "review",
+    "path": ""
+  },
+  "general|结束日期|date_group|0": {
+    "action": "review",
+    "path": ""
+  },
+  "general|至今|checkbox|0": {
+    "action": "review",
+    "path": ""
+  },
+  "education|公司名称|text|0": {
+    "action": "fill",
+    "path": "internships.0.company"
+  },
+  "education|职位名称|text|0": {
+    "action": "fill",
+    "path": "internships.0.title"
+  },
+  "education|内容|textarea|0": {
+    "action": "review",
+    "path": ""
+  },
+  "general|日期|date_group|3": {
+    "action": "review",
+    "path": ""
+  },
+  "general|日期|date_group|4": {
+    "action": "review",
+    "path": ""
+  },
+  "general|赛事名称|text|0": {
+    "action": "review",
+    "path": ""
+  },
+  "internships|赛事描述|textarea|0": {
+    "action": "review",
+    "path": ""
+  },
+  "general|日期|date_group|5": {
+    "action": "review",
+    "path": ""
+  },
+  "general|结束日期|date_group|1": {
+    "action": "review",
+    "path": ""
+  },
+  "general|至今|checkbox|1": {
+    "action": "review",
+    "path": ""
+  },
+  "projects|项目名称|text|0": {
+    "action": "fill",
+    "path": "projects.0.name"
+  },
+  "projects|内容|textarea|0": {
+    "action": "fill",
+    "path": "projects.0.description"
+  },
+  "projects|描述|textarea|0": {
+    "action": "review",
+    "path": ""
+  },
+  "awards|语言证书及成绩|textarea|0": {
+    "action": "fill",
+    "path": "language_summary"
+  },
+  "languages|补充说明|textarea|0": {
+    "action": "fill",
+    "path": "summary"
+  },
+  "general|名称|text|0": {
+    "action": "skip",
+    "path": ""
+  },
+  "general|描述|textarea|0": {
+    "action": "skip",
+    "path": ""
+  },
+  "general|成果|textarea|0": {
+    "action": "skip",
+    "path": ""
+  },
+  "general|附件链接|text|0": {
+    "action": "skip",
+    "path": ""
+  },
+  "general|同步更新在线简历|checkbox|0": {
+    "action": "skip",
+    "path": ""
+  }
+}

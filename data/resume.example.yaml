@@ -1,0 +1,181 @@
+# Public blank schema. Copy/import it to data/resume.yaml and fill only your own facts.
+# data/resume.yaml is Git-ignored and must never be committed.
+
+basic:
+  name: ""
+  english_name: ""
+  gender: ""
+  birth_date: ""
+  phone: ""
+  email: ""
+  current_country: ""
+  current_city: ""
+  nationality: ""
+  native_place: ""
+  gaokao_origin: ""
+  ethnicity: ""
+  political_status: ""
+  marital_status: ""
+  id_number: ""
+  student_id: ""
+  height: ""
+  weight: ""
+  wechat: ""
+  address: ""
+  family_address: ""
+  graduation_date: ""
+  available_date: ""
+  internship_duration: ""
+  hobbies: ""
+  health_status: ""
+
+emergency_contact:
+  name: ""
+  phone: ""
+
+family_members: []
+
+preferences:
+  source: ""
+  accept_city_adjustment: ""
+  accept_role_adjustment: ""
+  adjustment_target_role: ""
+  target_cities: []
+  target_role: ""
+  expected_salary: ""
+  available_date: ""
+  internship_duration: ""
+
+education:
+  - school: ""
+    college: ""
+    major: ""
+    degree: ""
+    education_level: ""
+    start_date: ""
+    end_date: ""
+    location: ""
+    student_id: ""
+    education_type: ""
+    training_type: ""
+    gpa: ""
+    rank: ""
+    scholarship: ""
+    lab: ""
+    class_size: ""
+    advisor_name: ""
+    advisor_title: ""
+    advisor_phone: ""
+    research_direction: ""
+    witness: ""
+    has_makeup_exam: ""
+    has_disciplinary_action: ""
+    campus_role: ""
+    campus_experience: ""
+
+internships:
+  - company: ""
+    business: ""
+    department: ""
+    title: ""
+    type: ""
+    start_date: ""
+    end_date: ""
+    salary: ""
+    witness: ""
+    project_name: ""
+    description: []
+    keywords: []
+
+projects:
+  - name: ""
+    role: ""
+    start_date: ""
+    end_date: ""
+    link: ""
+    description: []
+
+awards:
+  - name: ""
+    date: ""
+    level: ""
+    description: ""
+
+campus_experiences:
+  - school: ""
+    organization: ""
+    department: ""
+    title: ""
+    start_date: ""
+    end_date: ""
+    description: []
+
+training: []
+certificates: []
+certificate_details: []
+
+skills:
+  ai_product: ""
+  product: ""
+  programming: ""
+  data: ""
+  ai_tools: ""
+
+languages:
+  cet4: ""
+  cet6: ""
+  ielts: ""
+  toefl: ""
+  english_listening: ""
+  english_speaking: ""
+  english_reading: ""
+  english_writing: ""
+  english_conversation_level: ""
+
+language_summary: ""
+
+links:
+  portfolio: ""
+  portfolio_repository: ""
+  github: ""
+  linkedin: ""
+  personal_site: ""
+
+portfolio:
+  title: ""
+  fallback_project_name: ""
+  link: ""
+  repository_link: ""
+  attachment_path: ""
+  attachment_name: ""
+  description: ""
+  items: []
+
+defaults:
+  has_publication: ""
+  publication_note: ""
+  research_field: ""
+  has_patent: ""
+  has_portfolio: ""
+  portfolio_note: ""
+  has_competition: ""
+  competition_note: ""
+  need_photo_upload: ""
+  accept_overtime: ""
+  accept_relocation: ""
+
+gaokao:
+  total_score: ""
+  math_score: ""
+
+disclosures: {}
+application_answers: {}
+self_evaluation_versions: {}
+self_evaluation_default: ""
+summary: ""
+product_self_evaluation: ""
+bank_self_evaluation: ""
+weakness_answer: ""
+hobby_200_words: ""
+career_plan_bank_of_china: ""
+todo: []

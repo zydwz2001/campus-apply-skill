@@ -1,0 +1,86 @@
+{
+  "attachments|推荐码|text|0": {
+    "action": "skip",
+    "path": ""
+  },
+  "personal|姓名|text|0": {
+    "action": "fill",
+    "path": "basic.name"
+  },
+  "personal|身高|text|0": {
+    "action": "fill",
+    "path": "basic.height"
+  },
+  "personal|出生日期|input|0": {
+    "action": "review",
+    "path": "basic.birth_date"
+  },
+  "personal|籍贯|input|0": {
+    "action": "fill",
+    "path": "basic.native_place"
+  },
+  "personal|手机号|text|0": {
+    "action": "fill",
+    "path": "basic.phone"
+  },
+  "personal|邮箱|text|0": {
+    "action": "fill",
+    "path": "basic.email"
+  },
+  "personal|毕业时间|input|0": {
+    "action": "review",
+    "path": "basic.graduation_date"
+  },
+  "personal|意向岗位|input|0": {
+    "action": "review",
+    "path": "preferences.target_role"
+  },
+  "personal|意向工作地点|input|0": {
+    "action": "review",
+    "path": "preferences.target_cities"
+  },
+  "education|学校名称|text|0": {
+    "action": "fill",
+    "path": "education.0.school"
+  },
+  "education|专业名称|text|0": {
+    "action": "fill",
+    "path": "education.0.major"
+  },
+  "education|学历|input|0": {
+    "action": "review",
+    "path": "education.0.education_level"
+  },
+  "education|开始时间|input|0": {
+    "action": "review",
+    "path": "education.0.start_date"
+  },
+  "education|结束时间|input|0": {
+    "action": "review",
+    "path": "education.0.end_date"
+  },
+  "internships|单位名称|text|0": {
+    "action": "fill",
+    "path": "internships.0.company"
+  },
+  "internships|职位名称|text|0": {
+    "action": "fill",
+    "path": "internships.0.title"
+  },
+  "internships|开始时间|input|0": {
+    "action": "review",
+    "path": "internships.0.start_date"
+  },
+  "internships|结束时间|input|0": {
+    "action": "review",
+    "path": "internships.0.end_date"
+  },
+  "internships|至今|checkbox|0": {
+    "action": "skip",
+    "path": ""
+  },
+  "internships|离职原因|textarea|0": {
+    "action": "skip",
+    "path": ""
+  }
+}

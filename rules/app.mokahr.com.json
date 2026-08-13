@@ -1,0 +1,166 @@
+{
+  "internships|期望城市|text|0": {
+    "action": "review",
+    "path": "preferences.target_cities"
+  },
+  "internships|期望薪资|text|0": {
+    "action": "review",
+    "path": "preferences.expected_salary"
+  },
+  "internships|是否接收工作地点调剂|text|0": {
+    "action": "fill",
+    "path": "preferences.accept_city_adjustment"
+  },
+  "internships|招聘信息获取渠道|text|0": {
+    "action": "fill",
+    "path": "preferences.source"
+  },
+  "internships|牧原绿色通道|text|0": {
+    "action": "review",
+    "path": ""
+  },
+  "personal|姓名|text|0": {
+    "action": "fill",
+    "path": "basic.name"
+  },
+  "personal|请输入国家/地区|text|0": {
+    "action": "fill",
+    "path": "basic.current_country"
+  },
+  "personal|身份证|text|0": {
+    "action": "skip",
+    "path": ""
+  },
+  "personal|证件号码|text|0": {
+    "action": "fill",
+    "path": "basic.id_number"
+  },
+  "personal|性别|text|0": {
+    "action": "fill",
+    "path": "basic.gender"
+  },
+  "personal|请输入民族|text|0": {
+    "action": "review",
+    "path": "basic.ethnicity"
+  },
+  "personal|出生日期|text|0": {
+    "action": "review",
+    "path": "basic.birth_date"
+  },
+  "personal|家庭住址|text|0": {
+    "action": "fill",
+    "path": "basic.address"
+  },
+  "personal|请输入手机号|text|0": {
+    "action": "fill",
+    "path": "basic.phone"
+  },
+  "personal|邮箱|text|0": {
+    "action": "fill",
+    "path": "basic.email"
+  },
+  "personal|政治面貌|text|0": {
+    "action": "review",
+    "path": "basic.political_status"
+  },
+  "personal|婚姻状况|text|0": {
+    "action": "review",
+    "path": ""
+  },
+  "personal|身高（cm）|text|0": {
+    "action": "fill",
+    "path": "basic.height"
+  },
+  "personal|体重（kg）|text|0": {
+    "action": "fill",
+    "path": "basic.weight"
+  },
+  "personal|高中毕业学校|text|0": {
+    "action": "review",
+    "path": ""
+  },
+  "personal|高考成绩|text|0": {
+    "action": "review",
+    "path": ""
+  },
+  "personal|是否员工子女|text|0": {
+    "action": "review",
+    "path": ""
+  },
+  "education|日期|date_group|0": {
+    "action": "review",
+    "path": "education.0.start_date"
+  },
+  "education|日期|date_group|1": {
+    "action": "review",
+    "path": "education.0.end_date"
+  },
+  "education|请输入就读学校|text|0": {
+    "action": "fill",
+    "path": "education.0.school"
+  },
+  "education|学院名称|text|0": {
+    "action": "fill",
+    "path": "education.0.college"
+  },
+  "education|请输入专业名称|text|0": {
+    "action": "fill",
+    "path": "education.0.major"
+  },
+  "education|学历|text|0": {
+    "action": "fill",
+    "path": "education.0.education_level"
+  },
+  "education|是否最高学历|text|0": {
+    "action": "review",
+    "path": ""
+  },
+  "education|是否第一学历|text|0": {
+    "action": "review",
+    "path": ""
+  },
+  "education|学习形式|text|0": {
+    "action": "review",
+    "path": ""
+  },
+  "education|成绩排名|text|0": {
+    "action": "fill",
+    "path": "education.0.rank"
+  },
+  "education|高考成绩|text|0": {
+    "action": "review",
+    "path": ""
+  },
+  "education|专业技能|text|0": {
+    "action": "review",
+    "path": ""
+  },
+  "awards|本人承诺如实填写|checkbox|0": {
+    "action": "review",
+    "path": ""
+  },
+  "awards|日期|date_group|0": {
+    "action": "review",
+    "path": "awards.0.date"
+  },
+  "awards|奖项名称|text|0": {
+    "action": "fill",
+    "path": "awards.0.name"
+  },
+  "internships|是否有实习经历|text|0": {
+    "action": "review",
+    "path": ""
+  },
+  "internships|是否有工作经历|text|0": {
+    "action": "review",
+    "path": ""
+  },
+  "internships|作品介绍|textarea|0": {
+    "action": "skip",
+    "path": ""
+  },
+  "internships|同步更新在线简历|checkbox|0": {
+    "action": "skip",
+    "path": ""
+  }
+}

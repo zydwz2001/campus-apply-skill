@@ -1,0 +1,38 @@
+basic:
+  name: Test Candidate
+  health_status: Healthy
+
+emergency_contact:
+  name: Test Contact
+  phone: "+1-555-0100"
+
+education:
+  - school: Test University
+    witness: "Test Witness, +1-555-0101"
+    campus_role: "Student"
+
+internships:
+  - company: Test Company
+    witness: "Internship Witness, +1-555-0102"
+
+projects:
+  - name: Test Project
+    description: Test project description.
+  - name: Test Project 2
+    description: Test project description 2.
+  - name: Test Project 3
+    description: Test project description 3.
+  - name: Test Project 4
+    description: Test project description 4.
+
+awards:
+  - name: Test Award 1
+    date: "2025"
+  - name: Test Award 2
+    date: "2026"
+
+product_self_evaluation: Test self-evaluation.
+
+portfolio:
+  title: Test Portfolio
+  link: https://example.com/portfolio

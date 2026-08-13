@@ -1,0 +1,86 @@
+{
+  "general|推荐方式|radio|0": {
+    "action": "review",
+    "path": ""
+  },
+  "general|推荐方式|radio|1": {
+    "action": "review",
+    "path": ""
+  },
+  "general|推荐方式|radio|2": {
+    "action": "review",
+    "path": ""
+  },
+  "general|意向城市|input|0": {
+    "action": "review",
+    "path": "preferences.target_cities"
+  },
+  "personal|姓名|input|0": {
+    "action": "fill",
+    "path": "basic.name"
+  },
+  "personal|邮箱|input|0": {
+    "action": "fill",
+    "path": "basic.email"
+  },
+  "personal|年龄|input|0": {
+    "action": "review",
+    "path": "basic.birth_date"
+  },
+  "personal|性别|search|0": {
+    "action": "fill",
+    "path": "basic.gender"
+  },
+  "personal|国籍（地区）|search|0": {
+    "action": "fill",
+    "path": "basic.current_country"
+  },
+  "personal|所在地点|search|0": {
+    "action": "fill",
+    "path": "basic.current_city"
+  },
+  "personal|婚姻状况|search|0": {
+    "action": "review",
+    "path": ""
+  },
+  "personal|期望工作地点|search|0": {
+    "action": "review",
+    "path": "preferences.target_cities"
+  },
+  "personal|是否有驾驶证|search|0": {
+    "action": "review",
+    "path": ""
+  },
+  "education|学校名称|input|0": {
+    "action": "fill",
+    "path": "education.0.school"
+  },
+  "education|学历|search|0": {
+    "action": "fill",
+    "path": "education.0.education_level"
+  },
+  "education|学历类型|search|0": {
+    "action": "review",
+    "path": ""
+  },
+  "education|专业|input|0": {
+    "action": "fill",
+    "path": "education.0.major"
+  },
+  "education|起止时间|input|0": {
+    "action": "review",
+    "path": "education.0.start_date"
+  },
+  "education|起止时间|input|1": {
+    "action": "review",
+    "path": "education.0.end_date"
+  },
+  "internships|没有工作经历|checkbox|0": {
+    "action": "review",
+    "path": ""
+  },
+  "personal|未识别字段|checkbox|0": {
+    "action": "review",
+    "path": ""
+  }
+}

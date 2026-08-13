@@ -1,0 +1,103 @@
+{
+  "$schemaVersion": 2,
+  "platform": {
+    "name": "Hotjob Wecruit",
+    "host": "wecruit.hotjob.cn",
+    "resumeRoutes": [
+      "resumeOperation.html"
+    ],
+    "ui": "Ant Design",
+    "preflightPaths": [
+      "basic.health_status",
+      "emergency_contact.name",
+      "emergency_contact.phone",
+      "education.*.witness",
+      "education.*.campus_role",
+      "internships.*.witness"
+    ]
+  },
+  "fields": {
+    "personal|健康状况*|select|0": {
+      "action": "fill",
+      "path": "basic.health_status"
+    },
+    "personal|健康状况|select|0": {
+      "action": "fill",
+      "path": "basic.health_status"
+    },
+    "preferences|是否接受岗位调剂*|radio|0": {
+      "action": "fill",
+      "path": "preferences.accept_role_adjustment"
+    },
+    "education|证明人*|text|0": {
+      "action": "fill",
+      "path": "education.0.witness",
+      "transform": "witness_name"
+    },
+    "education|证明人电话*|text|0": {
+      "action": "fill",
+      "path": "education.0.witness",
+      "transform": "witness_phone"
+    },
+    "education|证明人*|text|1": {
+      "action": "fill",
+      "path": "education.1.witness",
+      "transform": "witness_name"
+    },
+    "education|证明人电话*|text|1": {
+      "action": "fill",
+      "path": "education.1.witness",
+      "transform": "witness_phone"
+    },
+    "internships|证明人姓名|text|0": {
+      "action": "fill",
+      "path": "internships.0.witness",
+      "transform": "witness_name"
+    },
+    "internships|证明人联系方式|text|0": {
+      "action": "fill",
+      "path": "internships.0.witness",
+      "transform": "witness_phone"
+    },
+    "internships|证明人姓名|text|1": {
+      "action": "fill",
+      "path": "internships.1.witness",
+      "transform": "witness_name"
+    },
+    "internships|证明人联系方式|text|1": {
+      "action": "fill",
+      "path": "internships.1.witness",
+      "transform": "witness_phone"
+    },
+    "internships|证明人姓名|text|2": {
+      "action": "fill",
+      "path": "internships.2.witness",
+      "transform": "witness_name"
+    },
+    "internships|证明人联系方式|text|2": {
+      "action": "fill",
+      "path": "internships.2.witness",
+      "transform": "witness_phone"
+    },
+    "internships|证明人姓名|text|3": {
+      "action": "fill",
+      "path": "internships.3.witness",
+      "transform": "witness_name"
+    },
+    "internships|证明人联系方式|text|3": {
+      "action": "fill",
+      "path": "internships.3.witness",
+      "transform": "witness_phone"
+    },
+    "internships|证明人姓名|text|4": {
+      "action": "fill",
+      "path": "internships.4.witness",
+      "transform": "witness_name"
+    },
+    "internships|证明人联系方式|text|4": {
+      "action": "fill",
+      "path": "internships.4.witness",
+      "transform": "witness_phone"
+    }
+  }
+}
