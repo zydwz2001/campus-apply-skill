@@ -21,11 +21,14 @@ Local-first Agent Skill for campus recruitment applications on Windows.
 
 ## 安装与使用
 
-1. 从上面的 GitHub Release 链接下载 `CampusApply.exe`。
+1. 点击 [CampusApply.exe](https://github.com/zydwz2001/campus-apply-skill/releases/latest/download/CampusApply.exe) 直接下载。
 2. 双击打开安装器。
 3. Windows 首次运行可能显示“未知发布者”。确认下载地址属于本仓库后，点击“更多信息”，再点击“仍要运行”。
 4. 在打开的文件窗口中选择自己的简历。支持文本型 PDF、DOCX、Markdown、TXT、YAML 和 JSON。
 5. 等待“安装完成”窗口。窗口会列出实际安装到的 Agent；如果已有旧简历，也会提示已在本机备份。
+
+   ![Campus Apply 安装完成窗口](docs/images/install-complete.png)
+
 6. 完全退出并重新打开 Codex、Claude Code 或 WorkBuddy，然后新建一个对话。
 7. 直接说：
 
