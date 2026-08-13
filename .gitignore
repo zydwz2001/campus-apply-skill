@@ -1,5 +1,6 @@
 # Local Python/runtime state
 .venv/
+.build-venv/
 __pycache__/
 .pytest_cache/
 *.py[cod]
@@ -30,6 +31,8 @@ data/*
 *.docx
 *.mov
 *.mp4
+installer/windows/build/
+installer/windows/dist/
 credentials*.json
 secrets*.yaml
 secrets*.yml

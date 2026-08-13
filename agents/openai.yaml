@@ -1,4 +1,4 @@
 interface:
   display_name: "Campus Apply"
-  short_description: "安全准备并填写校园招聘申请表，保留人工验证与最终提交"
-  default_prompt: "Use $campus-apply to inspect and safely fill this campus recruitment application, stopping before final submission."
+  short_description: "从本地私有简历安全填写校园招聘网申，并始终停在最终提交前"
+  default_prompt: "Use $campus-apply to apply for this role from my private local resume and stop before final submission."
