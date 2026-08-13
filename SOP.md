@@ -60,7 +60,16 @@ For school, major, company, location, and similar query-backed controls:
 
 If the first commit fails, rescan the same card and try one different bounded commit method. Treat an uncommitted query as a technical failure, never a filled field.
 
-## 6. Fill and repair budget
+## 6. Date precision
+
+- Preserve a full date when the resume provides one.
+- When the resume provides year and month only but the site requires a day, select day `01` for every date, including start dates, end dates, graduation dates, and award dates.
+- Convert `2025-06`, `2025.06`, or `2025年6月` to `2025-06-01` only at a day-required control; keep the YAML value at its original precision.
+- Keep `至今/现在` unchanged and use the site's current/ongoing control when one exists.
+- When the resume provides only a year, leave the missing month/day for review instead of inventing them.
+- Verify the retained year, month, and day after the control loses focus or re-renders.
+
+## 7. Fill and repair budget
 
 1. Preserve parser-filled values that visibly match the resume.
 2. Run at most one broad pass for stable fields.
@@ -71,7 +80,7 @@ If the first commit fails, rescan the same card and try one different bounded co
 
 Aggregate fill counts show attempted work only. They are not completion evidence.
 
-## 7. Portfolio placement
+## 8. Portfolio placement
 
 - Use `portfolio.link` for a public portfolio page; do not substitute a repository URL.
 - Keep a dedicated works/portfolio section separate from project experience.
@@ -79,7 +88,7 @@ Aggregate fill counts show attempted work only. They are not completion evidence
 - If no link field exists on the fallback card, append the portfolio link to that card's description only.
 - Treat `portfolio.attachment_path` as a local reference and never upload it.
 
-## 8. Final audit
+## 9. Final audit
 
 Perform one final read-only audit:
 
